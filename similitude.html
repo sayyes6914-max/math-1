@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프로젝트 닮음비 / Projet Similitude</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Poppins:wght@300;400;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans KR', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .bilingual-text {
+            border-left: 4px solid #3b82f6;
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+            background-color: #f8fafc;
+            padding: 1rem;
+            border-radius: 0 0.5rem 0.5rem 0;
+        }
+
+        .kr-text { color: #1e3a8a; font-weight: 500; margin-bottom: 0.5rem; }
+        .fr-text { color: #047857; font-weight: 500; font-style: italic; }
+
+        .pyramid, .pagoda {
+            transition: all 0.3s ease-in-out;
+        }
+
+        input[type=range] {
+            accent-color: #2563eb;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <header class="bg-indigo-900 text-white p-6 shadow-md">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div>
+                <h1 class="text-3xl font-bold mb-2">🇰🇷 🇫🇷 한-프 수학 탐구 프로젝트</h1>
+                <h2 class="text-xl font-light">Projet d'exploration mathématique Corée-France</h2>
+            </div>
+            <div class="mt-4 md:mt-0 text-center bg-indigo-800 p-3 rounded-lg border border-indigo-700 shadow-inner">
+                <p class="font-bold text-indigo-200">주제 / Thème</p>
+                <p class="text-lg">도형의 닮음비 / Rapport de Similitude</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-6 mt-4 space-y-8">
+
+        <!-- Introduction Section -->
+        <section class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+            <h3 class="text-2xl font-bold border-b pb-2 mb-4 text-gray-800">1. 닮음비란 무엇일까요? / Qu'est-ce que la similitude ?</h3>
+            <div class="bilingual-text shadow-sm">
+                <p class="kr-text">🇰🇷 <strong>닮음비:</strong> 두 닮은 도형에서 대응하는 선분의 길이의 비를 말합니다.<br>
+                닮음비가 $m : n$ 일 때, <strong>넓이의 비</strong>는 $m^2 : n^2$, <strong>부피의 비</strong>는 $m^3 : n^3$ 이 됩니다.</p>
+                <p class="fr-text">🇫🇷 <strong>Rapport de similitude:</strong> C'est le rapport des longueurs des segments correspondants dans deux figures semblables.<br>
+                Si le rapport de similitude est $m : n$, le <strong>rapport des aires</strong> est $m^2 : n^2$ et le <strong>rapport des volumes</strong> est $m^3 : n^3$.</p>
+            </div>
+        </section>
+
+        <!-- Louvre Pyramid Section -->
+        <section class="bg-white rounded-xl shadow-lg p-6 md:p-8 border-t-4 border-blue-500">
+            <div class="flex items-center mb-4 space-x-3">
+                <span class="text-4xl">🏛️</span>
+                <h3 class="text-2xl font-bold text-gray-800">2. 루브르 박물관의 피라미드 / La Pyramide du Louvre</h3>
+            </div>
+            
+            <div class="bilingual-text shadow-sm">
+                <p class="kr-text">🇰🇷 루브르 박물관 앞에는 큰 피라미드와 작은 피라미드들이 있습니다. 아래 슬라이더를 움직여 작은 피라미드의 닮음비를 변경해보고, 넓이와 부피가 어떻게 변하는지 관찰해 보세요.</p>
+                <p class="fr-text">🇫🇷 Devant le musée du Louvre se trouvent une grande pyramide et des petites pyramides. Déplacez le curseur ci-dessous pour modifier le rapport de similitude de la petite pyramide et observez comment l'aire et le volume changent.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6 items-center">
+                <!-- Visualizer -->
+                <div class="bg-blue-50 rounded-lg p-6 flex flex-col items-center justify-end h-80 relative overflow-hidden border border-blue-100 shadow-inner">
+                    <div class="flex items-end space-x-8 w-full justify-center h-full pb-4">
+                        <!-- Big Pyramid (Fixed) -->
+                        <div class="flex flex-col items-center">
+                            <svg width="150" height="150" viewBox="0 0 100 100">
+                                <polygon points="50,10 90,90 10,90" fill="#3b82f6" opacity="0.8" stroke="#1e3a8a" stroke-width="2"/>
+                                <line x1="50" y1="10" x2="50" y2="90" stroke="#1e3a8a" stroke-width="1" opacity="0.5"/>
+                                <line x1="10" y1="90" x2="90" y2="90" stroke="#1e3a8a" stroke-width="1"/>
+                            </svg>
+                            <span class="mt-2 font-bold text-blue-900">기준 / Base (1)</span>
+                        </div>
+
+                        <!-- Small Pyramid (Variable) -->
+                        <div class="flex flex-col items-center justify-end">
+                            <svg id="louvre-small-pyramid" class="pyramid" width="150" height="150" viewBox="0 0 100 100" style="transform-origin: bottom center;">
+                                <polygon points="50,10 90,90 10,90" fill="#60a5fa" opacity="0.9" stroke="#1e40af" stroke-width="2"/>
+                                <line x1="50" y1="10" x2="50" y2="90" stroke="#1e40af" stroke-width="1" opacity="0.5"/>
+                            </svg>
+                            <span class="mt-2 font-bold text-blue-700">비교 / Comparaison</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls and Data -->
+                <div class="space-y-6">
+                    <div>
+                        <label for="pyramid-slider" class="block text-sm font-medium text-gray-700 mb-2">
+                            🇰🇷 닮음비 조절 / 🇫🇷 Ajuster le rapport
+                        </label>
+                        <input type="range" id="pyramid-slider" min="0.2" max="1" step="0.1" value="0.5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-gray-500 mt-1">
+                            <span>0.2</span>
+                            <span>0.5</span>
+                            <span>1.0</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-lg border shadow-sm">
+                        <table class="w-full text-left">
+                            <tbody>
+                                <tr class="border-b">
+                                    <th class="py-2 text-gray-600 font-semibold">🇰🇷 길이의 비 (닮음비)<br><span class="text-xs font-normal text-gray-400">🇫🇷 Rapport de longueur</span></th>
+                                    <td class="py-2 text-xl font-bold text-blue-600">1 : <span id="val-length">0.5</span></td>
+                                </tr>
+                                <tr class="border-b">
+                                    <th class="py-2 text-gray-600 font-semibold">🇰🇷 넓이의 비 (밑면)<br><span class="text-xs font-normal text-gray-400">🇫🇷 Rapport d'aire (base)</span></th>
+                                    <td class="py-2 text-xl font-bold text-green-600">1 : <span id="val-area">0.25</span></td>
+                                </tr>
+                                <tr>
+                                    <th class="py-2 text-gray-600 font-semibold">🇰🇷 부피의 비<br><span class="text-xs font-normal text-gray-400">🇫🇷 Rapport de volume</span></th>
+                                    <td class="py-2 text-xl font-bold text-purple-600">1 : <span id="val-volume">0.125</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seokgatap Section -->
+        <section class="bg-white rounded-xl shadow-lg p-6 md:p-8 border-t-4 border-stone-500">
+            <div class="flex items-center mb-4 space-x-3">
+                <span class="text-4xl">🏯</span>
+                <h3 class="text-2xl font-bold text-gray-800">3. 불국사 석가탑 / La Pagode Seokgatap</h3>
+            </div>
+
+            <div class="bilingual-text shadow-sm">
+                <p class="kr-text">🇰🇷 신라 시대의 건축물인 석가탑은 층이 올라갈수록 지붕돌의 크기가 일정한 비율로 줄어듭니다. 각 층의 너비를 측정해보고, 1층과 2층, 2층과 3층 사이의 닮음비를 직접 계산해보세요.</p>
+                <p class="fr-text">🇫🇷 Dans la pagode Seokgatap (architecture de l'époque Silla), la taille des toits diminue à un rythme régulier à mesure qu'on monte. Mesurez la largeur de chaque étage et calculez vous-même le rapport de similitude.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-6">
+                <!-- Seokgatap Graphic -->
+                <div class="bg-stone-100 rounded-lg p-6 flex justify-center items-end h-96 border border-stone-200 shadow-inner relative">
+                    <div class="flex flex-col items-center">
+                        <!-- Top Decor -->
+                        <div class="w-2 h-8 bg-stone-400 mb-1 rounded-t-full"></div>
+                        <!-- 3rd Floor -->
+                        <div class="relative w-32 group cursor-pointer" onclick="measureFloor(3, 40)">
+                            <div class="h-6 bg-stone-600 w-full rounded-t-md border-b-2 border-stone-800 shadow-md"></div>
+                            <div class="h-8 bg-stone-300 w-16 mx-auto"></div>
+                            <div class="absolute -right-16 top-0 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">클릭하여 측정 / Cliquez</div>
+                        </div>
+                        <!-- 2nd Floor -->
+                        <div class="relative w-48 group cursor-pointer" onclick="measureFloor(2, 60)">
+                            <div class="h-8 bg-stone-600 w-full rounded-t-md border-b-2 border-stone-800 shadow-md"></div>
+                            <div class="h-10 bg-stone-300 w-24 mx-auto"></div>
+                            <div class="absolute -right-16 top-0 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">클릭하여 측정 / Cliquez</div>
+                        </div>
+                        <!-- 1st Floor -->
+                        <div class="relative w-64 group cursor-pointer" onclick="measureFloor(1, 90)">
+                            <div class="h-10 bg-stone-600 w-full rounded-t-md border-b-2 border-stone-800 shadow-md"></div>
+                            <div class="h-12 bg-stone-300 w-32 mx-auto"></div>
+                            <div class="absolute -right-16 top-0 hidden group-hover:block bg-black text-white text-xs px-2 py-1 rounded">클릭하여 측정 / Cliquez</div>
+                        </div>
+                        <!-- Base -->
+                        <div class="w-72 h-8 bg-stone-700 rounded-t-sm shadow-lg mt-1"></div>
+                    </div>
+                </div>
+
+                <!-- Measurement Game -->
+                <div class="space-y-4 flex flex-col justify-center">
+                    <div class="bg-indigo-50 p-4 rounded-lg border border-indigo-100">
+                        <h4 class="font-bold text-indigo-900 mb-2">🇰🇷 측정 결과 / 🇫🇷 Résultats de mesure</h4>
+                        <ul class="space-y-2 font-mono text-lg">
+                            <li id="meas-1" class="text-gray-400">1층 너비 (1er étage) : <span class="text-black font-bold">?</span> cm</li>
+                            <li id="meas-2" class="text-gray-400">2층 너비 (2e étage) : <span class="text-black font-bold">?</span> cm</li>
+                            <li id="meas-3" class="text-gray-400">3층 너비 (3e étage) : <span class="text-black font-bold">?</span> cm</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-amber-50 p-4 rounded-lg border border-amber-200">
+                        <h4 class="font-bold text-amber-900 mb-3">🇰🇷 닮음비 계산해보기 / 🇫🇷 Calculez le rapport</h4>
+                        <p class="text-sm text-amber-800 mb-2">1층과 2층의 너비의 비를 간단한 자연수의 비로 나타내면?<br>(Ex: 1층이 90, 2층이 60이라면 90:60 = 3:2)</p>
+                        
+                        <div class="flex space-x-2 items-center">
+                            <input type="number" id="ratio-ans-1" class="w-16 p-2 border rounded text-center" placeholder="m">
+                            <span class="font-bold">:</span>
+                            <input type="number" id="ratio-ans-2" class="w-16 p-2 border rounded text-center" placeholder="n">
+                            <button onclick="checkPagodaRatio()" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded shadow transition-colors">
+                                확인 / Vérifier
+                            </button>
+                        </div>
+                        <p id="pagoda-feedback" class="mt-3 font-bold text-sm h-6"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="bg-indigo-900 text-white rounded-xl shadow-lg p-6 md:p-8 text-center">
+            <h3 class="text-2xl font-bold mb-4">🏆 최종 퀴즈 / Quiz Final</h3>
+            <p class="mb-6 opacity-90">
+                🇰🇷 프랑스 에펠탑의 모형을 만들었습니다. 실제 에펠탑과 모형의 <strong>길이의 비(닮음비)가 100 : 1</strong> 입니다. 모형을 칠하는 데 필요한 페인트의 양(겉넓이)과 모형의 무게(부피)는 실제의 몇 분의 몇일까요?<br><br>
+                🇫🇷 Nous avons construit une maquette de la Tour Eiffel. Le <strong>rapport de similitude est de 100 : 1</strong>. Quelle fraction de la vraie peinture (aire) et du vrai poids (volume) la maquette représente-t-elle ?
+            </p>
+
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-8">
+                <div class="bg-indigo-800 p-4 rounded-lg shadow-inner">
+                    <label class="block text-sm text-indigo-300 mb-1">넓이의 비 / Rapport d'aire</label>
+                    <div class="flex items-center justify-center space-x-2">
+                        <span>1 : </span>
+                        <input type="number" id="quiz-area" class="w-24 p-2 text-black text-center rounded border-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                </div>
+                <div class="bg-indigo-800 p-4 rounded-lg shadow-inner">
+                    <label class="block text-sm text-indigo-300 mb-1">부피의 비 / Rapport de volume</label>
+                    <div class="flex items-center justify-center space-x-2">
+                        <span>1 : </span>
+                        <input type="number" id="quiz-volume" class="w-24 p-2 text-black text-center rounded border-none focus:ring-2 focus:ring-indigo-400">
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="checkFinalQuiz()" class="mt-6 bg-white text-indigo-900 font-bold px-8 py-3 rounded-full hover:bg-gray-100 transition-colors shadow-lg">
+                정답 확인 / Vérifier les réponses
+            </button>
+            <p id="quiz-feedback" class="mt-4 font-bold text-lg h-6 text-green-300"></p>
+
+        </section>
+
+        <footer class="text-center text-gray-500 text-sm mt-8 pb-8">
+            <p>🇰🇷 중학교 2학년 수학 교과 연계 프로그램 | 🇫🇷 Programme lié au programme de mathématiques de 4ème</p>
+        </footer>
+    </main>
+
+    <script>
+        // --- 1. Louvre Pyramid Logic ---
+        const slider = document.getElementById('pyramid-slider');
+        const smallPyramid = document.getElementById('louvre-small-pyramid');
+        const valLength = document.getElementById('val-length');
+        const valArea = document.getElementById('val-area');
+        const valVolume = document.getElementById('val-volume');
+
+        slider.addEventListener('input', (e) => {
+            const ratio = parseFloat(e.target.value);
+            
+            // 시각적 스케일 변경 (Visual scaling)
+            smallPyramid.style.transform = `scale(${ratio})`;
+            
+            // 수학적 값 업데이트 (Math calculations)
+            valLength.textContent = ratio.toFixed(1);
+            
+            // 넓이비는 제곱 (Area = ratio^2)
+            const areaRatio = Math.pow(ratio, 2);
+            valArea.textContent = areaRatio.toFixed(2);
+            
+            // 부피비는 세제곱 (Volume = ratio^3)
+            const volumeRatio = Math.pow(ratio, 3);
+            valVolume.textContent = volumeRatio.toFixed(3);
+        });
+
+        // --- 2. Seokgatap Logic ---
+        let measuredFloors = { 1: false, 2: false, 3: false };
+
+        function measureFloor(floor, width) {
+            const li = document.getElementById(`meas-${floor}`);
+            const span = li.querySelector('span');
+            
+            // 시각적 효과 및 값 삽입
+            li.classList.remove('text-gray-400');
+            li.classList.add('text-indigo-700');
+            span.textContent = width;
+            
+            // 축하 애니메이션
+            li.style.transform = "scale(1.05)";
+            setTimeout(() => { li.style.transform = "scale(1)"; }, 200);
+
+            measuredFloors[floor] = true;
+        }
+
+        function checkPagodaRatio() {
+            if (!measuredFloors[1] || !measuredFloors[2]) {
+                const fb = document.getElementById('pagoda-feedback');
+                fb.textContent = "🇰🇷 먼저 1층과 2층을 클릭해서 측정하세요! / 🇫🇷 Mesurez d'abord le 1er et 2e étage !";
+                fb.className = "mt-3 font-bold text-sm h-6 text-red-500";
+                return;
+            }
+
+            const ans1 = parseInt(document.getElementById('ratio-ans-1').value);
+            const ans2 = parseInt(document.getElementById('ratio-ans-2').value);
+            const fb = document.getElementById('pagoda-feedback');
+
+            // 1층(90) : 2층(60) = 3 : 2
+            if (ans1 === 3 && ans2 === 2) {
+                fb.textContent = "🇰🇷 정답입니다! 아주 훌륭해요! 🎉 / 🇫🇷 Bonne réponse ! Excellent ! 🎉";
+                fb.className = "mt-3 font-bold text-sm h-6 text-green-600";
+            } else if (ans1 === 90 && ans2 === 60) {
+                fb.textContent = "🇰🇷 맞아요! 하지만 가장 간단한 자연수의 비(3:2)로 약분해볼까요? / 🇫🇷 C'est ça ! Mais essayez de simplifier (3:2).";
+                fb.className = "mt-3 font-bold text-sm h-6 text-amber-600";
+            } else {
+                fb.textContent = "🇰🇷 다시 생각해보세요. (힌트: 90과 60의 최대공약수로 나누기) / 🇫🇷 Essayez encore. (Indice: divisez par le PGCD de 90 et 60)";
+                fb.className = "mt-3 font-bold text-sm h-6 text-red-500";
+            }
+        }
+
+        // --- 3. Final Quiz Logic ---
+        function checkFinalQuiz() {
+            const areaAns = document.getElementById('quiz-area').value;
+            const volAns = document.getElementById('quiz-volume').value;
+            const fb = document.getElementById('quiz-feedback');
+
+            // 길이 100 : 1 -> 닮음비 100:1 (또는 모형이 1/100)
+            // 넓이 = 100^2 = 10000
+            // 부피 = 100^3 = 1000000
+            
+            let isAreaCorrect = (areaAns === "10000");
+            let isVolCorrect = (volAns === "1000000");
+
+            if (isAreaCorrect && isVolCorrect) {
+                fb.innerHTML = "🇰🇷 완벽합니다! 수학 마스터네요! 🏅 / 🇫🇷 Parfait ! Vous êtes un maître en maths ! 🏅";
+                fb.className = "mt-4 font-bold text-lg h-6 text-green-300";
+            } else {
+                fb.innerHTML = "🇰🇷 아쉽네요. 넓이는 제곱(100×100), 부피는 세제곱(100×100×100)입니다! / 🇫🇷 Dommage. L'aire est au carré, le volume au cube !";
+                fb.className = "mt-4 font-bold text-lg h-6 text-red-300";
+            }
+        }
+    </script>
+</body>
+</html>
